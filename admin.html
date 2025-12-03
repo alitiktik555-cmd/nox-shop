@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>لوحة التحكم - nox shop</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="admin-body">
+  <div class="admin-wrapper" id="login-screen">
+    <div class="admin-card">
+      <h1>تسجيل دخول الأدمن</h1>
+      <p class="small-note">الدخول مخصص لصاحب المتجر فقط.</p>
+      <div class="form-row">
+        <label>اسم المستخدم</label>
+        <input type="text" id="admin-username" placeholder="aliibr" />
+      </div>
+      <div class="form-row">
+        <label>كلمة المرور</label>
+        <input type="password" id="admin-password" placeholder="zxcvb66" />
+      </div>
+      <button class="btn-primary full-width" id="admin-login-btn">دخول</button>
+      <p id="admin-error" class="error-text"></p>
+      <p class="small-note center">اسم المستخدم: aliibr – كلمة المرور: zxcvb66 (تقدر تغيرهم من الكود).</p>
+    </div>
+  </div>
+
+  <div class="admin-wrapper hidden" id="panel-screen">
+    <header class="admin-header">
+      <h1>لوحة تحكم nox shop</h1>
+      <div class="admin-header-right">
+        <button class="btn-secondary" id="logout-btn">تسجيل الخروج</button>
+        <a href="index.html" class="btn-ghost">الذهاب للمتجر</a>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <section class="admin-section">
+        <h2>إضافة / تعديل منتج</h2>
+        <div class="form-grid">
+          <div class="form-row">
+            <label>معرّف المنتج (قصير بالإنجليزي)</label>
+            <input id="prod-id" placeholder="مثال: ultimate-tweak-v1" />
+          </div>
+          <div class="form-row">
+            <label>اسم المنتج</label>
+            <input id="prod-name" />
+          </div>
+          <div class="form-row">
+            <label>السعر (ريال)</label>
+            <input id="prod-price" type="number" />
+          </div>
+          <div class="form-row">
+            <label>رابط صورة المنتج</label>
+            <input id="prod-image" placeholder="https://..." />
+          </div>
+          <div class="form-row">
+            <label>وصف مختصر</label>
+            <textarea id="prod-desc" rows="3"></textarea>
+          </div>
+          <div class="form-row">
+            <label>مفعّل؟</label>
+            <input id="prod-active" type="checkbox" checked />
+          </div>
+        </div>
+        <button class="btn-primary" id="save-product">حفظ المنتج</button>
+        <p id="prod-message" class="small-note"></p>
+      </section>
+
+      <section class="admin-section">
+        <h2>المنتجات الحالية</h2>
+        <div id="admin-products" class="admin-list"></div>
+      </section>
+
+      <section class="admin-section">
+        <h2>الطلبات</h2>
+        <div id="admin-orders" class="admin-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="admin.js"></script>
+</body>
+</html>
